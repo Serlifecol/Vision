@@ -30,6 +30,8 @@ Ajustes: orden de banner, recompensas y colores.
 ## Diseño
 Negro, grafito o blanco de fondo. El color de acento (mostaza por defecto) se reserva para lo cumplido. Sobrio y masculino: sin estrellas ni emojis. Títulos en Barlow Condensed, texto en Barlow. Primero celular: botones de 44 px o más y nada se sale a 360 px de ancho.
 
+En PC (desde 1000 px) hay una disposición propia, en el último bloque de estilos: menú a la izquierda y contenido en columnas. Los cambios de PC van ahí para no tocar el celular.
+
 Poco texto: primero foto, número o figura; lo largo va plegado. Los números corren y las figuras se llenan una a una (`anima()`), y se respeta *reducir movimiento*.
 
 ## Datos en el código

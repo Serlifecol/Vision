@@ -196,7 +196,7 @@ main{overflow-x:clip}#ar{overflow-anchor:none;min-width:0;scroll-margin-top:0}#t
 #wn{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
 #wn button{height:46px;border-radius:9px;background:var(--bg);font-weight:600}#wn button.o{background:var(--y);color:var(--yn)}
 </style>
-<section id="rueda"><h2>Rueda de la vida</h2><p class="mut">Ponle de 1 a 10 y desliza a la siguiente.</p><div class="card" id="wd"><div id="wh"></div><div id="wc"><p id="wq" style="font-size:18px"></p><div id="wn" data-sg="o" role="group" aria-label="Calificación"></div><button id="wsave">Guardar mi rueda de hoy</button><p class="mut" id="wm"></p></div></div><div class="card" id="hc"><div><h2 id="ht" style="font-size:26px"></h2></div><div id="hg"></div><div><p id="wi"></p><button class="go" id="wundo">Borrar el último guardado</button></div></div></section>
+<section id="rueda"><h2>Rueda de la vida</h2><p class="mut">Toca un área y ponle de 1 a 10<span class="mv">, o desliza a la siguiente</span>.</p><div class="card" id="wd"><div id="wh"></div><div id="wc"><p id="wq" style="font-size:18px"></p><div id="wn" data-sg="o" role="group" aria-label="Calificación"></div><button id="wsave">Guardar mi rueda de hoy</button><p class="mut" id="wm"></p></div></div><div class="card" id="hc"><div><h2 id="ht" style="font-size:26px"></h2></div><div id="hg"></div><div><p id="wi"></p><button class="go" id="wundo">Borrar el último guardado</button></div></div></section>
 <style>
 #qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
 #qs button{background:var(--card);border-radius:16px;padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:13px}
@@ -229,6 +229,33 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tab[hidden],#h
 .pri{min-height:50px;border-radius:25px;background:var(--acc);color:var(--on);font-weight:700;padding:0 18px}
 .rl{display:grid;gap:4px}.rl div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}.lnk{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600;justify-self:start}
 #rwf{display:grid;gap:10px}#rwf div{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px 8px;background:var(--bg);border-radius:14px;padding:10px}#rwf label{font-size:14px;color:var(--mut);grid-column:1/-1}#rwf input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;width:100%}
+</style>
+<style>
+/* ===== PC: menú a la izquierda y todo repartido para bajar lo menos posible. El celular no usa nada de esto */
+@media(min-width:1000px){
+body{padding:0 0 28px 104px}body:has(#eh:not([hidden])){padding-bottom:28px}
+main,header{max-width:1440px;padding:0 28px}header{padding-top:20px;padding-bottom:0}h1{font-size:34px}h1 span{display:inline;margin:0 0 0 10px;font-size:1em}
+section{padding-top:22px}
+#nav{inset:0 auto 0 0;width:104px;border:0;border-right:1px solid var(--line);padding:0 10px;display:grid;align-content:center}#nav>div{grid-template-columns:1fr;gap:10px;margin:0}#nav button{min-height:72px;font-size:14px}#nav button:hover{background:var(--bg)}#nav button[aria-current=page]{background:var(--bg)}
+#eh{position:absolute;inset:18px calc(max(0px,(100vw - 104px - 1440px)/2) + 92px) auto auto;padding:0;background:none}#eh button{width:auto;padding:0 28px;min-height:46px}
+/* Visión: tablero completo a la izquierda y el área al lado */
+#t-vision>section:first-of-type{padding-top:18px!important}#modes{margin:0 0 12px;padding:3px}
+#duo{grid-template-columns:max(400px,min(46%,calc(100dvh - 176px))) minmax(0,1fr);gap:18px}#stage{position:sticky;top:16px;padding:14px}body:has(#eh:not([hidden])) #duo{grid-template-columns:max(400px,min(46%,calc(100dvh - 118px))) minmax(0,1fr)}
+#tira{display:none}#ar{container-type:inline-size}#goal>span{aspect-ratio:16/8}
+/* Hoy: la foto a un lado y el día al otro */
+body:has(#hero:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1000px) minmax(0,1fr);align-items:start}body:has(#hero:not([hidden]))>header{grid-column:2/4;width:100%}
+#hero:not([hidden]){grid-column:2;position:sticky;top:16px;margin:18px 0 0 28px;border-radius:20px}.sl{height:min(calc(100dvh - 112px),640px);background-position:center}
+body:has(#hero:not([hidden]))>main{grid-column:3;width:100%;margin:0;padding-left:18px}#hoy{padding-top:18px}#rc{margin-top:18px}
+/* Semana y Avance: dos columnas */
+#t-semana:not([hidden]),#t-avance:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+#wk8{grid-template-columns:repeat(2,minmax(0,1fr))}#wk8 .gt{aspect-ratio:21/9}#foc{grid-template-columns:1fr}
+#t-avance>section:first-child,#rueda,#t-avance>section:has(#qs){grid-column:1/-1}#t-avance>section:has(#qs){order:3}#t-avance>section:has(#bars){order:2}
+#rueda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:stretch}#rueda>h2,#rueda>p{grid-column:1/-1}#wd,#hc{margin-top:14px}#wd{grid-template-columns:1fr}#wh svg{max-height:min(46vh,400px)}#hc{align-content:start}#hc svg{max-width:none}
+#ql{grid-template-columns:repeat(4,minmax(0,1fr))}#ql .row{font-size:15px}#mpa{grid-template-columns:repeat(4,minmax(0,1fr))}.mv{display:none}
+button,summary,label.ph{cursor:pointer}button:disabled{cursor:default}
+}
+@media(min-width:1000px) and (max-width:1279px){body:has(#hero:not([hidden])){grid-template-columns:0 minmax(0,360px) minmax(0,1fr) 0}#hoy{grid-template-columns:1fr}#ql{grid-template-columns:1fr 1fr}}
+@container(min-width:600px){#area{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#ahead{grid-column:1/-1}#gw{grid-column:1}#acts{grid-column:2;grid-row:2/4}#area>.ph{grid-column:1}}
 </style>
 <div id="eh" hidden><button class="pri">Empezar mi día</button></div>
 <nav id="nav" aria-label="Secciones"><div>
