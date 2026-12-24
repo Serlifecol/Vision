@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi visión</title>
+<meta name="theme-color" content="#e9eef0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12191d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi visión">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button id="atras" class="icono" aria-label="Volver al tablero" hidden>←</button>
+  <h1 id="titulo"></h1>
+  <span id="avance"></span>
+  <button id="menu" class="icono" aria-label="Copia de seguridad y ayuda">⋯</button>
+</header>
+<main id="vista"></main>
+<nav id="pestanas" aria-label="Vistas">
+  <button data-v="tablero">Tablero</button>
+  <button data-v="mapa">Mapa completo</button>
+</nav>
+<nav id="vecinas" aria-label="Cambiar de área" hidden>
+  <button id="previa"></button>
+  <button id="siguiente"></button>
+</nav>
+
+<dialog id="editor" aria-labelledby="edTitulo">
+  <form method="dialog">
+    <h2 id="edTitulo"></h2>
+    <label for="edTexto" id="edEtiqueta"></label>
+    <textarea id="edTexto" rows="3" maxlength="90"></textarea>
+    <div id="edFoto">
+      <img id="edVista" alt="Foto elegida" hidden>
+      <div class="fila">
+        <label class="boton" for="edArchivo">Elegir foto</label>
+        <input id="edArchivo" type="file" accept="image/*">
+        <button type="button" id="edQuitar">Quitar foto</button>
+      </div>
+    </div>
+    <label id="edHechaFila" class="marca"><input type="checkbox" id="edHecha"> Ya la cumplí</label>
+    <div class="fila final">
+      <button type="button" id="edCancelar">Cancelar</button>
+      <button type="button" id="edGuardar" class="principal">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="opciones" aria-labelledby="opTitulo">
+  <h2 id="opTitulo">Tu información</h2>
+  <p>Tus metas y fotos se guardan solo en este celular. Guarda una copia de vez en cuando: si borras la app o cambias de celular, la necesitarás.</p>
+  <div class="columna">
+    <button id="exportar" class="principal">Guardar una copia</button>
+    <label class="boton" for="importar">Recuperar desde una copia</label>
+    <input id="importar" type="file" accept="application/json,.json">
+    <button id="cerrarOpciones">Cerrar</button>
+  </div>
+</dialog>
+<p id="aviso" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
