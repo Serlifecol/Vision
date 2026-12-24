@@ -1,7 +1,9 @@
-# Mi visión
+# Mi visión 2027
 
-Vision board combinado con carta mandala, instalable en el celular.
+Vision board y mandala para el celular: 1 meta, 8 áreas, 64 acciones, hábitos, rueda de la vida y mapa del año.
 
-- Una gran meta, 8 áreas con foto y 8 acciones por área (64 en total).
-- Los datos y las fotos quedan solo en el celular (IndexedDB). El menú ⋯ guarda y recupera una copia.
-- Sin dependencias ni compilación: se publica la carpeta tal cual en cualquier hosting con HTTPS.
+**Abrir:** https://serlifecol.github.io/Vision/
+
+En iPhone: ábrelo en Safari, toca Compartir y luego "Agregar a inicio".
+
+Todo lo que escribes y tus fotos se guardan solo en tu celular. Los textos e imágenes de este repositorio son de ejemplo.

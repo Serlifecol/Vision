@@ -1,0 +1,47 @@
+# Visión 2027
+
+Vision board que se convierte en plan de acción: mandala (1 meta, 8 áreas, 64 acciones), hábitos diarios, diagnóstico semanal, rueda de la vida y recompensas. Todo el texto va en español de Colombia, corto y directo.
+
+## Estado
+Funcional en un solo archivo, `index.html` (HTML, CSS y JS sin dependencias ni compilación). Las imágenes de muestra están en `img/`. `manifest.webmanifest`, `sw.js` y los íconos permiten instalarlo en la pantalla de inicio.
+
+Probar: `python3 -m http.server 8000` y abrir http://localhost:8000
+
+## Pestañas, en este orden
+1. **Visión**: 5 vistas del avance, acciones por área, plan de la meta, foto "en mi visión" y "en la vida real", cierre del 2026.
+2. **Hoy**: banner deslizable (meta y 8 áreas), 5 hábitos, recompensa, paso grande con momento elegido.
+3. **Semana**: diagnóstico (%, área más y menos trabajada), un gesto por área, 3 pasos grandes, tabla de hábitos.
+4. **Avance**: revisión del mes, rueda de la vida con historial, trimestres, comparación de áreas.
+
+La primera vez del día abre en el vision board con el botón "Empezar mi día"; las demás, en Hoy.
+
+Áreas, rueda y trimestres se pasan deslizando a los lados (`desliza()`); la tira de 8 fotos (`#tira`) queda fija arriba en Visión. Nada debe obligar a subir para seguir.
+
+Ajustes: orden de banner, recompensas y colores.
+
+## Reglas del producto (no cambiarlas sin preguntar)
+- El vision board arranca lleno: las 8 áreas con foto desde el día 1.
+- Un día se cumple con 3 de 5 hábitos. El plan B (versión mínima) cuenta igual.
+- 2 comodines por semana. Volver después de un día perdido vale doble.
+- El total de días nunca vuelve a cero. No usar rachas que se rompan.
+- Diagnóstico semanal = promedio de gestos por área, hábitos diarios y pasos grandes.
+- Recompensas: pequeña y mediana por días cumplidos; grande por acciones de las 64.
+
+## Diseño
+Negro, grafito o blanco de fondo. El color de acento (mostaza por defecto) se reserva para lo cumplido. Sobrio y masculino: sin estrellas ni emojis. Títulos en Barlow Condensed, texto en Barlow. Primero celular: botones de 44 px o más y nada se sale a 360 px de ancho.
+
+Poco texto: primero foto, número o figura; lo largo va plegado. Los números corren y las figuras se llenan una a una (`anima()`), y se respeta *reducir movimiento*.
+
+## Datos en el código
+`s` estado, guardado en localStorage con la clave `vision27` (`v:4`). `s.T` son los textos de la persona (nombre, meta, `A` áreas y acciones, `W` por qué, `O` obstáculo y respuesta, `H` hábitos y plan B, `G` gestos); `A`, `W`, `O`, `H` y `G` globales son su copia ya escapada para HTML, que refresca `sync()`. `roll()` pone la app en la fecha del celular y cierra las semanas pasadas; Las fotos (`s.ph`) van en IndexedDB (`vision27`, almacén `fotos`). `s.mp` guarda los días de semanas cerradas para el mapa del año. `limpia()` valida las copias que se importan. `BV` son los pasos de la bienvenida.
+
+## Pendiente, en este orden
+1. (Hecho) Quitar la simulación: botones Día 1 / 1 semana / 1 mes / 6 meses, "Simular el día siguiente" y los avances de ejemplo. Empezar en cero.
+2. (Hecho) Usar la fecha real del celular (hora local) para hoy, semana, mes e historial de la rueda. Cerrar la semana los domingos o lunes y tolerar semanas sin abrir la app.
+3. (Hecho) Poder editar desde la app el nombre, la meta, las áreas, las 64 acciones, los hábitos con su plan B, los gestos y el "por qué".
+4. (Hecho) Bienvenida guiada: cerrar 2026, rueda inicial, meta central, áreas, acciones, fotos, primera recompensa. Una pregunta por pantalla, y se puede pausar.
+5. (Hecho) Copia de seguridad: exportar e importar los datos. Pasar las fotos a IndexedDB, porque localStorage tiene poco espacio.
+6. (Hecho) Publicar en un hosting con HTTPS: GitHub Pages. El repositorio es público: nunca subir nombre, metas, fotos ni copias de seguridad.
+7. Después, solo si se pide: cuentas y base de datos para varios usuarios o equipos, y recordatorios push.
+
+Los datos personales no salen del dispositivo mientras no exista el punto 7. Al cambiar archivos, subir la versión `V` en `sw.js`.
