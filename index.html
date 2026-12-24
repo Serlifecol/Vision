@@ -218,7 +218,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tab[hidden],#h
 #eh{position:fixed;z-index:5;inset:auto 0 calc(65px + env(safe-area-inset-bottom,0px));padding:26px 16px 12px;background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}#eh[hidden]{display:none}body:has(#eh:not([hidden])){padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}body:has(#eh:not([hidden])) #modes{display:none}#eh button{display:block;width:100%;max-width:528px;margin:auto;pointer-events:auto;animation:ent .4s .5s both}
 #nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}#nav>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #nav button{display:grid;justify-items:center;gap:2px;min-height:52px;align-content:center;font-size:13px;color:var(--mut);border-radius:14px}#nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#nav button[aria-current=page]{color:var(--ink);font-weight:700}#nav button[aria-current=page] svg{stroke:var(--ink);fill:color-mix(in srgb,var(--y) 75%,transparent)}
-#hoy{display:grid;gap:14px;padding-top:18px}@media(min-width:860px){#hoy{grid-template-columns:1.15fr 1fr;align-items:start}#hoy>div:first-child{grid-row:span 2}}#hoy .card{display:grid;gap:12px}
+#hoy{display:grid;gap:14px;padding-top:18px}@media(min-width:860px){#hoy{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(5,auto) 1fr;row-gap:0;align-items:start}#hoy>.card{grid-column:2;margin-bottom:14px}#hoy>#hdia{grid-column:1;grid-row:1/7}}#hoy .card{display:grid;gap:12px}
 .hh{display:flex;justify-content:space-between;align-items:end;gap:12px}.hh .n{font-size:44px;line-height:.9;flex:none}
 #dst{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:var(--mut)}#dst i{display:grid;place-items:center;height:32px;border-radius:9px;background:var(--bg);font-style:normal;font-weight:700;margin-bottom:3px}#dst i.d{background:var(--y);color:var(--yn)}#dst i.c{box-shadow:inset 0 0 0 2px var(--y);color:var(--ink)}#dst .now{color:var(--ink);font-weight:700}#dst .now i{outline:2px solid var(--ink);outline-offset:2px}#dst svg{width:16px}
 #hoy .row{background:var(--bg);min-height:58px}#hoy .bx{width:32px;height:32px;border-radius:50%}
@@ -245,16 +245,16 @@ section{padding-top:22px}
 /* Hoy: la foto a un lado y el día al otro */
 body:has(#hero:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1000px) minmax(0,1fr);align-items:start}body:has(#hero:not([hidden]))>header{grid-column:2/4;width:100%}
 #hero:not([hidden]){grid-column:2;position:sticky;top:16px;margin:18px 0 0 28px;border-radius:20px}.sl{height:min(calc(100dvh - 112px),640px);background-position:center}
-body:has(#hero:not([hidden]))>main{grid-column:3;width:100%;margin:0;padding-left:18px}#hoy{padding-top:18px}#rc{margin-top:18px}
+body:has(#hero:not([hidden]))>main{grid-column:3;width:100%;margin:0;padding-left:18px}#hoy{padding-top:18px}#rc:not([hidden]){margin-top:18px;display:flex;align-items:center;gap:14px;padding:12px 18px}#rc h2{font-size:22px;white-space:nowrap}#rc p{flex:1;margin:0}#rc .two{margin:0;flex:none;width:250px}
 /* Semana y Avance: dos columnas */
 #t-semana:not([hidden]),#t-avance:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
-#wk8{grid-template-columns:repeat(2,minmax(0,1fr))}#wk8 .gt{aspect-ratio:21/9}#foc{grid-template-columns:1fr}
+#t-semana:not([hidden]){grid-template-rows:auto 1fr auto}#t-semana>section:has(#wk8){grid-area:1/2/3/3}#t-semana>section:has(#foc){grid-area:2/1/4/2}#t-semana>section:has(#hab){grid-area:3/2/4/3}#wk8{grid-template-columns:repeat(2,minmax(0,1fr))}#wk8 .gt{aspect-ratio:21/9}#foc{grid-template-columns:1fr}
 #t-avance>section:first-child,#rueda,#t-avance>section:has(#qs){grid-column:1/-1}#t-avance>section:has(#qs){order:3}#t-avance>section:has(#bars){order:2}
 #rueda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:stretch}#rueda>h2,#rueda>p{grid-column:1/-1}#wd,#hc{margin-top:14px}#wd{grid-template-columns:1fr}#wh svg{max-height:min(46vh,400px)}#hc{align-content:start}#hc svg{max-width:none}
 #ql{grid-template-columns:repeat(4,minmax(0,1fr))}#ql .row{font-size:15px}#mpa{grid-template-columns:repeat(4,minmax(0,1fr))}.mv{display:none}
 button,summary,label.ph{cursor:pointer}button:disabled{cursor:default}
 }
-@media(min-width:1000px) and (max-width:1279px){body:has(#hero:not([hidden])){grid-template-columns:0 minmax(0,360px) minmax(0,1fr) 0}#hoy{grid-template-columns:1fr}#ql{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px) and (max-width:1279px){body:has(#hero:not([hidden])){grid-template-columns:0 minmax(0,360px) minmax(0,1fr) 0}#hoy{grid-template-columns:1fr;grid-template-rows:none}#hoy>.card,#hoy>#hdia{grid-column:1;grid-row:auto}#wk8 .gt{aspect-ratio:16/10}#ql{grid-template-columns:1fr 1fr}}
 @container(min-width:600px){#area{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#ahead{grid-column:1/-1}#gw{grid-column:1}#acts{grid-column:2;grid-row:2/4}#area>.ph{grid-column:1}}
 </style>
 <div id="eh" hidden><button class="pri">Empezar mi día</button></div>
@@ -370,7 +370,7 @@ days=()=>s.td+D.reduce((a,_,j)=>a+(dok(j)?miss(j-1)?2:1:0),0),rv=w=>w.k=='d'?day
 let mini=false;
 function hoy(){const j=s.dy,dt=wks(0);dt.setDate(dt.getDate()+j);const n=dn(j),ok=dok(j),used=s.cm.includes(j),left=2-s.cm.length,
 msg=ok?'':used?'Hoy va con comodín. Descansa.':miss(j-1)?'Vuelve hoy y vale doble.':`Te ${3-n==1?'falta 1':'faltan '+(3-n)}`;
-let o=`<div class="card"><div class="hh"><div><h2>Hoy</h2><p class="mut">${dt.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="n">${n}/5</span></div>
+let o=`<div class="card" id="hdia"><div class="hh"><div><h2>Hoy</h2><p class="mut">${dt.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="n">${n}/5</span></div>
 <div id="dst">${D.map((d,k)=>`<span class="${k==j?'now':''}"><i class="${dok(k)?'d':s.cm.includes(k)?'c':''}" title="${dok(k)?'Cumplido':s.cm.includes(k)?'Comodín':''}">${dok(k)?ck:s.cm.includes(k)?'C':''}</i>${d}</span>`).join('')}</div>${msg?`<p>${msg}</p>`:''}`
 +H.map((h,i)=>`<button class="row" data-h="${i},${j}" aria-pressed="${!!s.hab[i][j]}" style="${cv(h[1])}"><span class="bx">${ck}</span><span><span class="x">${mini?h[2]:h[0]}</span></span>${th(h[1])}</button>`).join('')
 +`<div class="two"><button class="go" id="mini" aria-pressed="${mini}">Plan B</button><button class="go" id="com" aria-pressed="${used}" ${!used&&(left<1||ok)?'disabled':''}>${used?'Quitar comodín':`Comodín (${left})`}</button></div>`
