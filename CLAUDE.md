@@ -42,6 +42,10 @@ Poco texto: primero foto, número o figura; lo largo va plegado. Los números co
 4. (Hecho) Bienvenida guiada: cerrar 2026, rueda inicial, meta central, áreas, acciones, fotos, primera recompensa. Una pregunta por pantalla, y se puede pausar.
 5. (Hecho) Copia de seguridad: exportar e importar los datos. Pasar las fotos a IndexedDB, porque localStorage tiene poco espacio.
 6. (Hecho) Publicar en un hosting con HTTPS: GitHub Pages. El repositorio es público: nunca subir nombre, metas, fotos ni copias de seguridad.
-7. Después, solo si se pide: cuentas y base de datos para varios usuarios o equipos, y recordatorios push.
+7. (Hecho) Cuenta con correo y contraseña en Firebase (proyecto `vision2027-623e8`), por REST y sin SDK. Es opcional: sin cuenta, todo sigue solo en el aparato.
+8. Después, solo si se pide: recordatorios push.
 
-Los datos personales no salen del dispositivo mientras no exista el punto 7. Al cambiar archivos, subir la versión `V` en `sw.js`.
+## Cuenta y sincronización
+`usuarios/{uid}/app/estado` guarda todo menos las fotos; `usuarios/{uid}/fotos/{clave-huella}`, cada foto. `base` es la última versión igual a la nube y viaja dentro de `localStorage` (`_b`). `junta()` une lo del aparato con lo de la nube; `SOLO` son los campos que no se sincronizan. Reglas que no se deben romper: una visión vacía nunca se sube, si hay dos visiones se pregunta, y cerrar sesión solo borra el aparato cuando todo está arriba. Reglas de Firestore: cada cuenta solo lee y escribe `usuarios/{su uid}`.
+
+Sin cuenta, los datos personales no salen del aparato. Al cambiar archivos, subir la versión `V` en `sw.js`.

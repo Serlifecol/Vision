@@ -64,17 +64,19 @@ header{padding-top:28px;padding-bottom:14px;display:grid;gap:8px}
 h1 span{display:block;font-size:.56em;color:var(--y);margin-top:5px}:root[data-bg=Blanco] h1 span{color:var(--mut)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#gear{flex:none;width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 </style>
 <dialog id="set" aria-labelledby="sett"><div><div id="seth"><h2 id="sett">Ajustes</h2><button id="setx">Listo</button></div>
-<h3>Mis textos</h3><div id="mt"></div><h3>Orden de banner</h3><p class="mut">Tu meta siempre va primero. Arrastra desde las líneas o usa las flechas.</p><ul id="ol"></ul>
+<div id="cuS" hidden><h3>Mi cuenta</h3><p id="cuE" role="status"></p><div class="two"><button class="pri" id="cuB">Entrar o crear cuenta</button><button class="go" id="cuX">Cerrar sesión</button></div></div><h3>Mis textos</h3><div id="mt"></div><h3>Orden de banner</h3><p class="mut">Tu meta siempre va primero. Arrastra desde las líneas o usa las flechas.</p><ul id="ol"></ul>
 <h3>Mis recompensas</h3><p class="mut">Que sean algo que disfrutes y que no te aleje de tu meta.</p><div id="rwf"></div><h3>Colores</h3><div id="pals" role="group" aria-label="Paleta de color"></div>
 <h3>Mis fotos</h3><button class="row" id="rvb" style="background:var(--bg)"><span class="bx" style="--c:var(--y);--cn:var(--yn)"></span><span>Que tomen color con mi avance</span></button>
-<h3>Copia de seguridad</h3><p class="mut">Todo vive solo en este celular. Guarda una copia cada mes.</p><div id="cs"><button class="pri" id="cg">Guardar copia</button><label class="ph">Abrir una copia<input type="file" accept="application/json,.json" id="ca"></label><button class="go" id="cc">Copiar sin fotos</button><button class="go" id="cp2">Pegar una copia</button></div></div></dialog>
+<h3>Copia de seguridad</h3><p class="mut" id="csm"></p><div id="cs"><button class="pri" id="cg">Guardar copia</button><label class="ph">Abrir una copia<input type="file" accept="application/json,.json" id="ca"></label><button class="go" id="cc">Copiar sin fotos</button><button class="go" id="cp2">Pegar una copia</button></div></div></dialog>
 <style>
-#ed,#bv{border:0;padding:0;background:var(--card);color:var(--ink);overscroll-behavior:contain}#ed::backdrop,#bv::backdrop{background:#000c}
+#ed,#bv,#cu{border:0;padding:0;background:var(--card);color:var(--ink);overscroll-behavior:contain}#ed::backdrop,#bv::backdrop,#cu::backdrop{background:#000c}
 #ed{margin:auto auto 0;width:100%;max-width:560px;max-height:90dvh;border-radius:24px 24px 0 0;overflow:auto}@media(min-width:600px){#ed{margin:auto;border-radius:24px}}
 #ed form{display:grid;gap:14px;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))}#ed .hd{position:sticky;top:0;z-index:1;background:var(--card);padding:16px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cp{display:grid;gap:5px;font-weight:600}.cp input,.cp textarea,.cp select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%;resize:vertical;field-sizing:content}.cp ::placeholder{color:var(--mut);opacity:1}
 #ed fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 0;display:grid;gap:10px}
 #mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#mt button{min-height:46px;border-radius:12px;background:var(--bg);font-weight:600;padding:6px 10px}
+#cu{margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);overflow:auto}#cu form{min-height:100%;max-width:440px;margin:auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:center}#cu h2{font-size:38px}#cu p{margin:0}#cu .pri{width:100%}#cu .pri:disabled{opacity:.5}#cu .lnk{justify-self:center;min-height:44px}#cu .er{font-weight:600}#cu .er:empty{display:none}
+#cuS{display:grid;gap:10px}#cuS[hidden],#cuS [hidden]{display:none}#cuS p{margin:0}#cuS .pri{flex:1}
 #bv{margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);overflow:auto}
 #bv>div{max-width:560px;min-height:100%;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
 .bt{display:flex;justify-content:space-between;align-items:center;gap:12px}.bt .lnk{flex:none}.bp{height:5px;border-radius:3px;background:var(--card);overflow:hidden}.bp b{display:block;height:100%;background:var(--ink)}
@@ -91,15 +93,15 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 #wq{display:flex;justify-content:space-between;align-items:end}#wq .n{font-size:56px;line-height:.85}
 .cn{grid-template-columns:26px minmax(0,1fr);align-items:center;font-size:18px;color:var(--mut)}.bh{height:min(34vw,150px);border-radius:18px;background-size:cover;background-position:center 40%}
 #bq svg{display:block;width:100%;max-height:36vh;max-height:36dvh;pointer-events:none}
-#cs{display:grid;gap:8px}
+#cs{display:grid;gap:8px}#rc{display:grid;gap:10px;margin-top:16px;box-shadow:inset 0 0 0 2px var(--ink)}#rc[hidden]{display:none}#rc p{margin:0}#rc .two{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}#rc .two button{width:100%;min-height:50px;margin:0;border-radius:25px}
 #mapa .hh .n{font-size:44px}#mpa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin-top:14px}#mpa p{font-size:13px;color:var(--mut);margin-bottom:3px}#mpa div>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}#mpa i{aspect-ratio:1;border-radius:2px;background:var(--bg);transition:background .2s}#mpa i.d{background:var(--y)}#mpa i.d.m{background:color-mix(in srgb,var(--y) 38%,var(--bg))}#mpa i.c{box-shadow:inset 0 0 0 1.5px var(--y)}#mpa i.h{outline:1.5px solid var(--ink)}@media(min-width:700px){#mpa{grid-template-columns:repeat(7,minmax(0,1fr))}}
 #fd{position:fixed;inset:0;z-index:30;background:#0e0e0df2;color:#f5f3ee;display:grid;place-content:center;justify-items:center;text-align:center;animation:ent .2s}#fd[hidden]{display:none}#fd div{position:relative;width:min(70vw,300px);aspect-ratio:1;display:grid;place-content:center}#fd svg{position:absolute;inset:0}#fd .n{font-size:96px;line-height:.9}#fd circle+circle{animation:cie .9s ease-out both}#fd p{font-size:19px}@keyframes ent{from{opacity:0}}@keyframes cie{from{stroke-dasharray:0 100}}
 #ms{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);font-weight:600;border-radius:14px;padding:10px 16px;width:max-content;max-width:90vw}#ms:empty{display:none}
 .dots button:disabled{opacity:.35;cursor:default}
 </style>
-<dialog id="ed" aria-labelledby="edt"></dialog><dialog id="bv" aria-labelledby="bvt"></dialog><p id="ms" role="status"></p><div id="fd" hidden role="status"></div>
+<dialog id="ed" aria-labelledby="edt"></dialog><dialog id="bv" aria-labelledby="bvt"></dialog><dialog id="cu" aria-labelledby="cut"></dialog><p id="ms" role="status"></p><div id="fd" hidden role="status"></div>
 <main>
-<div class="tab" id="t-hoy"><section id="hoy"></section></div>
+<div class="tab" id="t-hoy"><div class="card" id="rc" hidden><h2>Guarda tu copia</h2><p>Así no pierdes nada si se daña el celular.</p><div class="two"><button class="go" id="rcn">Después</button><button class="pri" id="rcs">Guardar</button></div></div><section id="hoy"></section></div>
 <div class="tab" id="t-semana"><style>
 #dg{padding-top:22px}#dg .card{display:grid;gap:16px}
 #d1{display:flex;align-items:end;justify-content:space-between;gap:14px}#d1>.n{flex:none;font-size:64px;line-height:.85}
@@ -267,7 +269,7 @@ G0=['Salir a caminar','Un rato sin celular','Llamar a alguien','Revisar gastos',
 A0=A.map(a=>[a[0],[...a[1]]]),W0=W.map(w=>w[0]),O0=O.map(o=>[...o]),H0=H.map(h=>[...h]),TX0=T0(),
 /* gustos y textos que se conservan de la versión con simulación; sus avances eran de ejemplo y no pasan */
 GU=['p','y','m','ord','ph','tx','ty','rw'];
-let old={};try{old=JSON.parse(localStorage[K]||'{}')||{}}catch(e){}
+let old={};let base=null;try{old=JSON.parse(localStorage[K]||'{}')||{};base=old._b||null;delete old._b}catch(e){}
 if(!(old.v>=3))old=Object.fromEntries(GU.filter(k=>old[k]!=null).map(k=>[k,old[k]]));
 /* sem: lunes de la semana abierta · hab, wk, cm y sat son de esa semana · wh: [lunes, %] de semanas cerradas
    td: días de semanas cerradas · pd: el domingo anterior quedó perdido · nx: pasos elegidos al cerrar el domingo
@@ -281,13 +283,13 @@ for(const k in s.tx||{}){const m=k.match(/^rv(\d+)-(\d)$/);if(m){const n=+m[1];s
 const sync=()=>{const x=s.T;A.forEach((_,i)=>{A[i]=[esc(x.A[i][0]),x.A[i][1].map(esc)];W[i]=[esc(x.W[i])];O[i]=x.O[i].map(esc);G[i]=esc(x.G[i])});H.forEach((_,i)=>H[i]=[esc(x.H[i][0]),x.H[i][1],esc(x.H[i][2])])},
 nom=i=>s.T.A[i][0],hay=(i,k)=>!!s.T.A[i][1][k];sync();
 s.dy=0;
-let fdb=null,mt=0;
+let fdb=null,mt=0,saliendo=false,marca=()=>{};
 const ftx=(m,fn)=>new Promise((ok,no)=>{const x=fdb.transaction('fotos',m),r=fn(x.objectStore('fotos'));x.oncomplete=()=>ok(r&&r.result);x.onerror=x.onabort=()=>no(x.error)});
-async function abreFotos(){const db=await new Promise((ok,no)=>{const r=indexedDB.open('vision27',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(r.error)});
+let fotosOk=false;async function abreFotos(){const db=await new Promise((ok,no)=>{const r=indexedDB.open('vision27',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(r.error)});
 fdb=db;try{const de=s.ph||{},o={};await ftx('readonly',t=>{t.openCursor().onsuccess=e=>{const c=e.target.result;if(c){o[c.key]=c.value;c.continue()}}});
-if(Object.keys(de).length)await ftx('readwrite',t=>{for(const k in de)t.put(de[k],k)});s.ph={...o,...de};save()}catch(e){fdb=null;throw e}}
+if(Object.keys(de).length)await ftx('readwrite',t=>{for(const k in de)t.put(de[k],k)});s.ph={...o,...de};fotosOk=true;save()}catch(e){fdb=null;throw e}}
 const aviso=x=>{$('ms').textContent=x;clearTimeout(mt);mt=setTimeout(()=>$('ms').textContent='',3500)},
-save=()=>{try{localStorage[K]=JSON.stringify(fdb?{...s,ph:undefined}:s);return true}catch(e){aviso('No se pudo guardar: falta espacio. Prueba con menos fotos.');return false}},
+save=()=>{if(saliendo)return true;try{localStorage[K]=JSON.stringify({...s,ph:fdb?undefined:s.ph,_b:base||undefined});marca();return true}catch(e){aviso('No se pudo guardar: falta espacio. Prueba con menos fotos.');return false}},
 pic=i=>s.ph[i]||S[i],picM=()=>s.ph.m||S[4],/* con s.rv, la foto pasa de gris a color según el avance */
 fon=(u,p)=>s.rv?`linear-gradient(rgba(128,128,128,${1-p/100}),rgba(128,128,128,${1-p/100})),url(${u})`:`url(${u})`,cnt=i=>s.done[i].reduce((x,y)=>x+y,0),pc=i=>Math.round(cnt(i)/8*100),tot=()=>A.reduce((x,_,i)=>x+cnt(i),0),
 /* texto oscuro o claro según el color de fondo */
@@ -379,7 +381,7 @@ const TB=['hoy','semana','vision','avance'];let tab='hoy';
 function go2(x,top=1){tab=TB.includes(x)?x:'hoy';TB.forEach(k=>$('t-'+k).hidden=k!=tab);$('hero').hidden=tab!='hoy';if(tab!='vision')$('eh').hidden=true;dib();document.querySelectorAll('#nav button').forEach(b=>b.dataset.t==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(tab=='hoy')hs.scrollTo({left:hi8*hs.clientWidth,behavior:'instant'});if(tab=='vision')$('modes').scrollLeft=s.m*70;if(top)scrollTo(0,0);anima(1)}
 const goT=x=>{if(location.hash!='#'+x)location.hash=x;go2(x)};
 /* la primera vez del día se llega al vision board; las demás, a Hoy */
-function llega(){const una=s.vs!=dk(new Date());if(una)s.m=4;const ir=()=>{const x=una?'vision':'hoy';if(location.hash.slice(1)!=x)history.replaceState(null,'','#'+x);go2(x);$('eh').hidden=!una};ir();entrada(()=>{ir();if(s.bv==null)bvAbre(0)})}
+function llega(){const una=s.vs!=dk(new Date());if(una)s.m=4;const ir=()=>{const x=una?'vision':'hoy';if(location.hash.slice(1)!=x)history.replaceState(null,'','#'+x);go2(x);$('eh').hidden=!una};ir();entrada(()=>{ir();const sig=()=>{if(s.bv==null)bvAbre(0)};cuPide()?cuAbre(sig):sig()})}
 $('eh').addEventListener('click',e=>{if(e.target.closest('button')){goT('hoy')}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((TB.includes(h)?h:'hoy')!=tab)go2(h)});
 /* 3 acciones pendientes: primero el área indicada y luego las más atrasadas */
@@ -441,8 +443,11 @@ R.querySelectorAll('[data-sg]').forEach((e,i)=>{const c=e.dataset.sg,h=[...e.que
 io.disconnect();pend.clear();
 for(const o of l){tk.delete(o.k);const a=rm.matches?o.to:reset?0:vi.get(o.k)||0;vi.set(o.k,a);o.set(a);if(a!=o.to){pend.has(o.ob)?pend.get(o.ob).push(o):pend.set(o.ob,[o])}}
 for(const e of pend.keys())io.observe(e)}
-function draw(){dib();anima(0)}
-function dib(){$('rvb').setAttribute('aria-pressed',!!s.rv);$('rvb').firstChild.innerHTML=ck;mapa();$('nm').textContent=s.T.nom||'Mi visión';$('nm2').textContent=s.T.nom?'Visión 2027':'2027';
+function draw(){dib();anima(0);marca()}
+/* aviso de copia: a la semana de empezar y luego cada 30 días sin copia. s.cs = última copia, s.cn = "después" hasta esa fecha */
+const mas=(f,n)=>{const d=df(f);d.setDate(d.getDate()+n);return dk(d)};
+const tocaCopia=()=>{const h=dk(new Date());return self===top&&!cu&&s.bv===-1&&h>=(s.cs?mas(s.cs,30):mas(s.ini,7))&&!(s.cn>h)};
+function dib(){cuVe();$('rc').hidden=!tocaCopia();$('rvb').setAttribute('aria-pressed',!!s.rv);$('rvb').firstChild.innerHTML=ck;mapa();$('nm').textContent=s.T.nom||'Mi visión';$('nm2').textContent=s.T.nom?'Visión 2027':'2027';
 $('mt').innerHTML=`<button data-ed="M">Nombre y meta</button><button data-ed="H">Mis 5 hábitos</button><button data-ed="G">Gestos</button><button data-bv="0">Ver la bienvenida</button>`+A.map((a,i)=>`<button data-ed="A${i}">${a[0]}</button>`).join('');
 const p=P[s.p],r=document.documentElement.style;document.documentElement.dataset.bg=s.p;['bg','card','ink','mut','line','acc','on'].forEach((k,i)=>r.setProperty('--'+k,p[i]));
 r.setProperty('--y',yc());r.setProperty('--mix',s.y=='Blanco'?'34%':'52%');r.colorScheme=s.p=='Blanco'?'light':'dark';
@@ -587,19 +592,116 @@ function recupera(txt){let c=null,o=null;try{c=JSON.parse(txt);o=c&&c.app=='visi
 if(!o){aviso('Eso no es una copia de Mi visión.');return}
 const n=Object.keys(o.ph).length;$('set').close();
 $('ed').innerHTML=`<form id="edf"><div class="hd"><h2 id="edt">¿Reemplazar todo?</h2><button type="button" class="lnk" id="edx">Cancelar</button></div><p>Vas a cambiar lo que tienes ahora por la copia${esD(c.fecha)?` del ${df(c.fecha).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}`:''}: ${c.fotos?n==1?'1 foto':n+' fotos':'sin fotos, así que quedan las tuyas'}.</p><button class="pri">Reemplazar</button></form>`;
-edG=async()=>{const an=s,ph=c.fotos?o.ph:s.ph;s={...o,ph,vs:an.vs};try{if(fdb)await ftx('readwrite',t=>{t.clear();for(const k in ph)t.put(ph[k],k)});if(!save())throw 0}catch(e){s=an;if(fdb)await ftx('readwrite',t=>{t.clear();for(const k in an.ph)t.put(an.ph[k],k)}).catch(()=>{});save();aviso('No se pudo recuperar: falta espacio.');return}
+edG=async()=>{const an=s,ph=c.fotos?o.ph:s.ph;s={...o,ph,vs:an.vs,cs:dk(new Date())};try{if(fdb)await ftx('readwrite',t=>{t.clear();for(const k in ph)t.put(ph[k],k)});if(!save())throw 0}catch(e){s=an;if(fdb)await ftx('readwrite',t=>{t.clear();for(const k in an.ph)t.put(an.ph[k],k)}).catch(()=>{});save();aviso('No se pudo recuperar: falta espacio.');return}
 built='';fa=fm='';$('cif').innerHTML='';dia='';sync();roll();save();draw();goT('hoy');$('ed').close();aviso('Copia recuperada')};
 $('ed').showModal()}
 /* dentro del visor de prueba no se permiten descargas */
 if(self!==top)$('cg').hidden=true;
-$('cg').addEventListener('click',async()=>{const f=new File([copia(true)],`mi-vision-${dk(new Date())}.json`,{type:'application/json'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
-const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)});
+async function guardaCopia(){const h=dk(new Date()),f=new File([copia(true)],`mi-vision-${h}.json`,{type:'application/json'}),ya=()=>{s.cs=h;delete s.cn;save();draw();aviso('Copia guardada')};
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ya();return}catch(e){if(e.name=='AbortError')return}}
+const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);ya()}
+$('cg').addEventListener('click',guardaCopia);$('rcs').addEventListener('click',guardaCopia);
+$('rcn').addEventListener('click',()=>{s.cn=mas(dk(new Date()),3);save();draw()});
 $('ca').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)recupera(await f.text())});
 /* si el portapapeles está bloqueado, se copia seleccionando el texto; si tampoco, queda a la vista para copiarlo a mano */
 $('cc').addEventListener('click',async()=>{const x=copia(false);try{await navigator.clipboard.writeText(x);$('cc').textContent='Copiado';return}catch(e){}
 $('set').close();edG=()=>$('ed').close();$('ed').innerHTML='<form id="edf"><div class="hd"><h2 id="edt">Mi copia</h2><button type="button" class="lnk" id="edx">Cerrar</button></div><label class="cp"><span id="cpm"></span><textarea id="pg" rows="5" readonly style="max-height:40vh"></textarea></label><button class="pri">Listo</button></form>';
 $('ed').showModal();const a=$('pg');a.value=x;a.focus();a.setSelectionRange(0,x.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}$('cpm').textContent=ok?'Copiado. Pégalo en la otra app.':'Mantén presionado el texto y toca Copiar.'});
 $('cp2').addEventListener('click',()=>{$('set').close();$('ed').innerHTML='<form id="edf"><div class="hd"><h2 id="edt">Pegar una copia</h2><button type="button" class="lnk" id="edx">Cancelar</button></div><label class="cp">Pega aquí el texto copiado<textarea id="pg" rows="5" style="max-height:40vh"></textarea></label><button class="pri">Continuar</button></form>';edG=()=>{const v=$('pg').value;$('ed').close();recupera(v)};$('ed').showModal()});
+/* ===== cuenta: correo y contraseña en Firebase, por REST. En la nube hay usuarios/{uid}/app/estado (todo menos fotos, con la huella
+   de cada foto en f) y usuarios/{uid}/fotos/{clave-huella}. La clave de abajo es pública; lo que protege los datos son las reglas de Firestore. */
+const FB={k:'AIzaSyDtt1m2N-P8WfZJuuxVfgIZNc2r5XxaZvg',p:'vision2027-623e8'},KC='vision27c',KN='vision27n',nube=self===top,
+/* de cada aparato, no se sincroniza */
+SOLO=['v','ph','vs','q','wa','a','m','ult','cn','cs','dy'];
+let cu=null,est='',enCurso=null,tm=0,tu=0,cuF=null,cuM='entrar',cuR=null;try{cu=JSON.parse(localStorage[KC]||'null')}catch(e){}
+const cuG=()=>{if(cu)localStorage[KC]=JSON.stringify(cu);else delete localStorage[KC]},
+canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(q=>[q,v[q]])):v),
+huella=x=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(36).padStart(7,'0')+(a>>>0).toString(36).padStart(7,'0')},
+hm=new Map(),hf=k=>{const d=s.ph[k],m=hm.get(k);if(m&&m[0]===d)return m[1];const h=huella(d);hm.set(k,[d,h]);return h},
+esK=k=>/^(r?[0-7]|m)$/.test(k),
+/* forma única de comparar: limpia() y sin lo de cada aparato */
+nub=(x,f)=>{const o=limpia({...x,ph:{}});if(!o)throw Error('datos');for(const k of SOLO)delete o[k];o.f={};for(const k in f)if(esK(k)&&/^[a-z0-9]{14}$/.test(f[k]))o.f[k]=f[k];return JSON.parse(JSON.stringify(o))},
+loc=()=>nub(s,Object.fromEntries(Object.keys(s.ph).map(k=>[k,hf(k)]))),
+conDatos=()=>s.bv===-1||s.bv>0||!!(tot()||s.td||s.hist.length||s.hab.flat().some(Boolean)||s.wk.some(Boolean)||Object.keys(s.ph).length)||canon(s.T)!=canon(T0());
+/* lleva una versión a la semana de hoy, para comparar semanas iguales */
+function alHoy(x){const g=s,q=x.f;s={...x,ph:{},dy:0};try{sync();roll();return nub(s,q)}finally{s=g;sync()}}
+/* junta lo de aquí (l) con lo de la nube (r) sabiendo cómo estaban antes (b). Si ambos tocaron lo mismo, gana lo de aquí */
+function junta(b,l,r,k){const B=canon(b),L=canon(l),R=canon(r);if(L===R||R===B)return l;if(L===B)return r;
+if(k=='hist'||k=='wh'){const m=new Map();for(const e of r)m.set(e[0],e);for(const e of l)if(!m.has(e[0])||canon((b||[]).find(q=>q[0]==e[0]))!==canon(e))m.set(e[0],e);const g=new Set(l.map(e=>e[0]));for(const e of b||[])if(!g.has(e[0]))m.delete(e[0]);return[...m.values()].sort((x,y)=>x[0]<y[0]?-1:1)}
+if(k=='cl')return[...new Set([...l,...r])].sort();
+if(['foc','nx','ord','cm'].includes(k))return l;
+if(Array.isArray(l)&&Array.isArray(r)&&Array.isArray(b)&&l.length==r.length&&l.length==b.length)return l.map((_,i)=>junta(b[i],l[i],r[i]));
+const ob=x=>x&&typeof x=='object'&&!Array.isArray(x);
+if(ob(l)&&ob(r)){const o={},c=ob(b)?b:{};for(const q of new Set([...Object.keys(l),...Object.keys(r)])){const v=junta(c[q],l[q],r[q],q);if(v!==undefined)o[q]=v}return o}
+return l}
+const post=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)throw Object.assign(Error(j.error&&j.error.message||r.status),{api:1});return j},
+idt=(m,b)=>post(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FB.k}`,b);
+async function llave(){if(cu.exp>Date.now()+6e4)return cu.id;const quien=cu;
+try{const j=await post(`https://securetoken.googleapis.com/v1/token?key=${FB.k}`,{grant_type:'refresh_token',refresh_token:cu.rt});if(cu!==quien)throw Error('cambio');Object.assign(cu,{id:j.id_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1e3});cuG();return cu.id}
+catch(e){if(e.api&&cu===quien&&/TOKEN|USER/.test(e.message)){cu.fuera=1;cuG()}throw e}}
+async function fs(met,ruta,campos,q=''){const id=await llave(),r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents/usuarios/${cu.uid}/${ruta}${q}`,{method:met,headers:{authorization:'Bearer '+id,...(campos?{'content-type':'application/json'}:{})},body:campos?JSON.stringify({fields:Object.fromEntries(Object.entries(campos).map(([k,v])=>[k,{stringValue:v}]))}):undefined});
+if(r.status==404&&met!='PATCH')return null;if(!r.ok){if(r.status==401)cu.exp=0;throw Object.assign(Error('nube '+r.status),{api:1,cod:r.status})}
+return met=='DELETE'?null:r.json()}
+const ocupado=()=>!!document.querySelector('dialog[open]:not(#cu)')||/^(TEXTAREA|INPUT|SELECT)$/.test((document.activeElement||{}).tagName)&&!document.activeElement.closest('#cu'),
+/* Firestore recibe hasta 1 MB por foto */
+achica=async(d,z=.8)=>{const im=new Image();im.src=d;await im.decode();for(;;z*=.8){const c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const n=c.toDataURL('image/jpeg',.8);if(n.length<9e5||z<.05)return n}};
+async function aplica(M,fo){const ph={};for(const k in M.f)ph[k]=fo[k]||s.ph[k];
+await ftx('readwrite',t=>{for(const k in s.ph)if(!ph[k])t.delete(k);for(const k in fo)t.put(fo[k],k)});
+const {f,...m}=M;s={...s,...m,ph};if(!m.nx)delete s.nx;built='';fa=fm='';$('cif').innerHTML='';sync()}
+/* devuelve true si todo quedó igual aquí y en la nube */
+async function pasada(login){for(let n=0;n<5;n++){
+for(const k in s.ph)if(s.ph[k].length>9e5){const d=s.ph[k],c=await achica(d);if(s.ph[k]===d){s.ph[k]=c;await ftx('readwrite',t=>{t.put(c,k)})}}
+const doc=await fs('GET','app/estado');let R0=null,R=null;if(doc){const x=JSON.parse(doc.fields.datos.stringValue);R0=nub(x,x.f);R=alHoy(R0)}
+alDia();const L=loc(),Ls=canon(L);let M=L;
+if(R){if(!base){if(conDatos()&&canon(R)!==Ls){if(!login){cu.fuera=1;cuG();return false}throw{elige:R0}}M=R}else{const m=junta(alHoy(JSON.parse(base)),L,R);M=nub(m,m.f)}}
+else if(!conDatos())return true;
+const Ms=canon(M);
+if(Ms!==Ls){if(!login&&ocupado())return false;const fo={};for(const k in M.f)if(M.f[k]!==L.f[k]){const d=await fs('GET',`fotos/${k}-${M.f[k]}`),v=d&&d.fields.d.stringValue;if(!v||!esF(v))break;fo[k]=v}
+if(Object.keys(M.f).some(k=>M.f[k]!==L.f[k]&&!fo[k])){if(n>2)throw Error('foto');continue}
+if(canon(loc())!==Ls||!login&&ocupado())continue;await aplica(M,fo)}
+if(!R0||Ms!==canon(R0)){const va=R0?R0.f:{};for(const k in M.f)if(va[k]!==M.f[k]){if(!s.ph[k]||hf(k)!==M.f[k])break;await fs('PATCH',`fotos/${k}-${M.f[k]}`,{d:s.ph[k]})}
+if(Object.keys(M.f).some(k=>s.ph[k]?hf(k)!==M.f[k]:true)){save();continue}
+try{await fs('PATCH','app/estado',{datos:Ms},doc?`?currentDocument.updateTime=${encodeURIComponent(doc.updateTime)}`:'?currentDocument.exists=false')}catch(e){if([400,409,412].includes(e.cod)){save();continue}throw e}
+for(const k in va)if(M.f[k]!==va[k])fs('DELETE',`fotos/${k}-${va[k]}`).catch(()=>{})}
+base=Ms;save();if(Ms!==Ls)draw();if(canon(loc())===Ms)return true}
+return false}
+function sinc(login){if(!nube||!cu||cu.fuera||!listoF||saliendo)return Promise.resolve(false);if(!fotosOk){est='err';cuVe();return Promise.resolve(false)}
+if(enCurso)return login?enCurso.then(()=>sinc(login)):enCurso;est='va';cuVe();
+return enCurso=pasada(login).then(ok=>{est=ok?'ok':'va';tu=Date.now();if(!ok&&!login)tm=setTimeout(sinc,8e3);return ok},e=>{est=e.api||e.elige?'err':navigator.onLine?'err':'sin';if(e.elige)throw e;if(login)throw e;return false}).finally(()=>{enCurso=null;cuVe()})}
+marca=()=>{if(!nube||!cu||cu.fuera||!listoF)return;clearTimeout(tm);tm=setTimeout(()=>{if(enCurso){marca();return}if(base&&canon(loc())===base&&est=='ok'&&Date.now()-tu<5e4)return;sinc()},1200)};
+document.addEventListener('visibilitychange',()=>{sinc()});addEventListener('online',()=>sinc());setInterval(()=>{if(!document.hidden&&!enCurso)sinc()},6e4);
+function cuVe(){$('cuS').hidden=!nube;const d=cu&&!cu.fuera;$('cuE').textContent=!cu?'Guarda todo solo y míralo en el cel y en el PC.':cu.fuera?'Vuelve a entrar para seguir guardando.':`${cu.mail}. ${{ok:'Todo guardado.',va:'Guardando…',sin:'Sin internet: se guarda al volver.',err:'No pude guardar. Lo intento de nuevo en un momento.'}[est]||''}`;
+$('cuB').hidden=!!d;$('cuX').hidden=!d;$('csm').textContent=d?'Tu cuenta ya guarda todo. Esta copia es extra.':'Todo vive solo en este aparato. Guarda una copia cada mes.'}
+const cuPide=()=>nube&&(cu?!!cu.fuera:!localStorage[KN]),
+CE={EMAIL_EXISTS:'Ese correo ya tiene cuenta. Toca “Ya tengo cuenta”.',INVALID_LOGIN_CREDENTIALS:'El correo o la contraseña no coinciden.',INVALID_PASSWORD:'El correo o la contraseña no coinciden.',EMAIL_NOT_FOUND:'El correo o la contraseña no coinciden.',INVALID_EMAIL:'Revisa el correo.',MISSING_EMAIL:'Escribe tu correo.',WEAK_PASSWORD:'Usa mínimo 6 letras o números.',USER_DISABLED:'Esa cuenta está desactivada.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muchos intentos. Espera unos minutos.',ADMIN_ONLY_OPERATION:'El registro está cerrado.',OPERATION_NOT_ALLOWED:'El registro está cerrado.'},
+cuErr=e=>e.api?CE[e.message.split(' ')[0]]||'No se pudo. Intenta de nuevo.':'Sin conexión. Revisa tu internet.',
+res=x=>{const g=x.done.flat().filter(Boolean).length,f=Object.keys(x.f).length,d=x.td+x.hab[0].filter((_,j)=>x.hab.filter(h=>h[j]).length>2).length;return `${g} ${g==1?'acción':'acciones'}, ${d} ${d==1?'día':'días'} y ${f} ${f==1?'foto':'fotos'}`};
+function cuP(m,er=''){cuM=m;const c=m=='crear',v=($('cuC')||{}).value||(cu?cu.mail:'');
+$('cu').innerHTML=m=='elige'?`<form><h2 id="cut">Hay dos visiones. ¿Con cuál sigues?</h2><p>La otra se borra.</p><button type="button" class="pri" data-cu="nube">La de mi cuenta<br><small>${res(cuR)}</small></button><button type="button" class="go" data-cu="aqui">La de este aparato<br><small>${res(loc())}</small></button><p class="er" role="alert">${er}</p></form>`
+:`<form><h2 id="cut">${c?'Crea tu cuenta':'Entra a tu visión'}</h2><p class="mut">${c?'Tus metas y fotos se guardan en internet, en tu cuenta.':'La misma en tu cel y en tu PC.'}</p>
+<label class="cp">Correo<input id="cuC" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(v)}"></label>
+<label class="cp">Contraseña<input id="cuW" type="password" autocomplete="${c?'new':'current'}-password" minlength="6" required></label><p class="er" role="alert">${er}</p>
+<button class="pri" id="cuGo">${c?'Crear cuenta':'Entrar'}</button>${cu?'':`<button type="button" class="go" data-cu="${c?'entrar':'crear'}">${c?'Ya tengo cuenta':'Crear cuenta'}</button>`}${c?'':'<button type="button" class="lnk" data-cu="olvido">Olvidé mi contraseña</button>'}<button type="button" class="lnk" data-cu="no">Ahora no</button></form>`}
+function cuAbre(f){cuF=f||null;$('set').close();cuP('entrar');$('cu').showModal()}
+const cuFin=()=>{$('cu').close();const f=cuF;cuF=null;draw();if(s.bv==null||s.bv===0&&!conDatos()){s.bv=null;if(f)f();else bvAbre(0)}},
+cuMsg=x=>{const e=document.querySelector('#cu .er');if(e)e.textContent=x},cuOc=x=>document.querySelectorAll('#cu button').forEach(b=>b.disabled=x);
+async function cuSube(){try{const antes=conDatos();await sinc(1);const f=cuF;cuFin();if(!antes&&s.bv===-1&&f)go2('vision');aviso('Listo. Todo se guarda solo.')}
+catch(e){if(e.elige){cuR=e.elige;cuP('elige');return}cuFin();aviso('Entraste. Se guarda cuando haya internet.')}}
+$('cu').addEventListener('submit',async e=>{e.preventDefault();if($('cuGo').disabled)return;const email=$('cuC').value.trim(),password=$('cuW').value;cuOc(true);cuMsg('Un momento…');
+try{const j=await idt(cuM=='crear'?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
+if(cu&&cu.uid!=j.localId){cuOc(false);cuMsg(`En este aparato está la visión de ${cu.mail}. Entra con ese correo.`);return}
+cu={uid:j.localId,mail:j.email,rt:j.refreshToken,id:j.idToken,exp:Date.now()+j.expiresIn*1e3};cuG();delete localStorage[KN];await cuSube()}catch(x){cuOc(false);cuMsg(cuErr(x))}});
+$('cu').addEventListener('click',async e=>{const b=e.target.closest('[data-cu]');if(!b)return;const m=b.dataset.cu;
+if(m=='no'){if(!cu)localStorage[KN]=1;cuFin()}
+else if(m=='olvido'){const email=$('cuC').value.trim();if(!email){cuMsg('Escribe tu correo arriba y vuelve a tocar.');$('cuC').focus();return}
+try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email})}catch(x){if(!x.api||!/EMAIL_NOT_FOUND/.test(x.message)){cuMsg(cuErr(x));return}}cuMsg('Si ese correo tiene cuenta, te llega un mensaje para cambiarla. Mira también en spam.')}
+else if(m=='nube'||m=='aqui'){cuOc(true);cuMsg('Un momento…');base=canon(m=='nube'?loc():cuR);await cuSube()}
+else cuP(m)});
+$('cu').addEventListener('cancel',e=>{e.preventDefault();if(cuM!='elige'){if(!cu)localStorage[KN]=1;cuFin()}});
+$('cuB').addEventListener('click',()=>cuAbre());
+/* cerrar sesión: solo si todo ya está en la nube; deja el aparato limpio para otra persona */
+$('cuX').addEventListener('click',async()=>{$('cuX').disabled=true;$('set').close();let ok=false;for(let i=0;i<3&&!ok;i++)ok=await sinc().catch(()=>false);$('cuX').disabled=false;
+if(!ok){aviso('Falta guardar lo último. Conéctate y vuelve a intentar.');return}
+saliendo=true;try{await ftx('readwrite',t=>{t.clear()})}catch(e){}for(const k of [K,KC,KN])localStorage.removeItem(k);history.replaceState(null,'',location.pathname);location.reload()});
 (async()=>{try{await Promise.race([abreFotos().then(()=>{if(listoF)draw()}),new Promise(r=>setTimeout(r,1500))])}catch(e){}
 listoF=true;roll();save();draw();llega();navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})})()}</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
