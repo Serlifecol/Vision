@@ -9,7 +9,7 @@ Probar: `python3 -m http.server 8000` y abrir http://localhost:8000
 
 ## Pestañas, en este orden
 1. **Visión**: 5 vistas del avance, acciones por área, plan de la meta, foto "en mi visión" y "en la vida real", cierre del 2026.
-2. **Hoy**: banner deslizable (meta y 8 áreas), 5 hábitos, recompensa, paso grande con momento elegido.
+2. **Hoy**: banner deslizable (meta y 8 áreas), 5 hábitos, diario de gratitud, recompensa, paso grande con momento elegido.
 3. **Semana**: diagnóstico (%, área más y menos trabajada), un gesto por área, 3 pasos grandes, tabla de hábitos.
 4. **Avance**: revisión del mes, rueda de la vida con historial, trimestres, comparación de áreas.
 
@@ -25,6 +25,7 @@ Ajustes: orden de banner, recompensas y colores.
 - 2 comodines por semana. Volver después de un día perdido vale doble.
 - El total de días nunca vuelve a cero. No usar rachas que se rompan.
 - Diagnóstico semanal = promedio de gestos por área, hábitos diarios y pasos grandes.
+- Diario de gratitud: hasta 3 renglones por día, con una pregunta que cambia y un recuerdo de hace una semana o más. No cuenta para cumplir el día ni para el avance, y no marca los días vacíos. Se guarda en `s.gr` (`{'2027-01-05-0': texto}`).
 - Recompensas: pequeña y mediana por días cumplidos; grande por acciones de las 64.
 
 ## Diseño

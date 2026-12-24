@@ -218,7 +218,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tab[hidden],#h
 #eh{position:fixed;z-index:5;inset:auto 0 calc(65px + env(safe-area-inset-bottom,0px));padding:26px 16px 12px;background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}#eh[hidden]{display:none}body:has(#eh:not([hidden])){padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}body:has(#eh:not([hidden])) #modes{display:none}#eh button{display:block;width:100%;max-width:528px;margin:auto;pointer-events:auto;animation:ent .4s .5s both}
 #nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}#nav>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #nav button{display:grid;justify-items:center;gap:2px;min-height:52px;align-content:center;font-size:13px;color:var(--mut);border-radius:14px}#nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#nav button[aria-current=page]{color:var(--ink);font-weight:700}#nav button[aria-current=page] svg{stroke:var(--ink);fill:color-mix(in srgb,var(--y) 75%,transparent)}
-#hoy{display:grid;gap:14px;padding-top:18px}@media(min-width:860px){#hoy{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(5,auto) 1fr;row-gap:0;align-items:start}#hoy>.card{grid-column:2;margin-bottom:14px}#hoy>#hdia{grid-column:1;grid-row:1/7}}#hoy .card{display:grid;gap:12px}
+#hoy{display:grid;gap:14px;padding-top:18px}#hdia{display:grid;gap:14px;min-width:0}@media(min-width:860px){#hoy{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(5,auto) 1fr;row-gap:0;align-items:start}#hoy>.card{grid-column:2;margin-bottom:14px}#hdia{margin-bottom:14px}#hoy>#hdia{grid-column:1;grid-row:1/7}}#hoy .card{display:grid;gap:12px}
 .hh{display:flex;justify-content:space-between;align-items:end;gap:12px}.hh .n{font-size:44px;line-height:.9;flex:none}
 #dst{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:var(--mut)}#dst i{display:grid;place-items:center;height:32px;border-radius:9px;background:var(--bg);font-style:normal;font-weight:700;margin-bottom:3px}#dst i.d{background:var(--y);color:var(--yn)}#dst i.c{box-shadow:inset 0 0 0 2px var(--y);color:var(--ink)}#dst .now{color:var(--ink);font-weight:700}#dst .now i{outline:2px solid var(--ink);outline-offset:2px}#dst svg{width:16px}
 #hoy .row{background:var(--bg);min-height:58px}#hoy .bx{width:32px;height:32px;border-radius:50%}
@@ -228,6 +228,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tab[hidden],#h
 .stp{display:flex;flex-wrap:wrap;gap:5px}.stp i{flex:1 1 22px;max-width:44px;height:26px;border-radius:7px;background:var(--bg)}.stp i.d{background:var(--y)}.meter{height:16px;border-radius:8px;background:var(--bg);overflow:hidden}.meter b{display:block;height:100%;background:var(--y);transition:width .5s}
 .pri{min-height:50px;border-radius:25px;background:var(--acc);color:var(--on);font-weight:700;padding:0 18px}
 .rl{display:grid;gap:4px}.rl div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}.lnk{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600;justify-self:start}
+#grc .gls,.gdi{display:grid;gap:8px}.gl{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:6px;background:var(--bg);border-radius:14px;padding:4px 12px}.gl[hidden]{display:none}.gl b{font-size:24px;color:var(--mut);opacity:.6;transition:color .2s}.gl.si b{color:var(--y);opacity:1}:root[data-bg=Blanco] .gl.si b{color:var(--ink)}.gl textarea{font:inherit;font-size:17px;line-height:1.35;color:var(--ink);background:none;border:0;outline:none;resize:none;overflow:hidden;width:100%;min-height:46px;padding:11px 0;field-sizing:content}.gl textarea::placeholder{color:var(--mut);opacity:1}.gl:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}.grm{border-top:1px solid var(--line);padding-top:12px;font-size:17px;overflow-wrap:anywhere}.grm span{display:block;font-size:14px;margin-bottom:2px}
 #rwf{display:grid;gap:10px}#rwf div{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px 8px;background:var(--bg);border-radius:14px;padding:10px}#rwf label{font-size:14px;color:var(--mut);grid-column:1/-1}#rwf input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;width:100%}
 </style>
 <style>
@@ -303,7 +304,7 @@ if(!(old.v>=3))old=Object.fromEntries(GU.filter(k=>old[k]!=null).map(k=>[k,old[k
    ult: resumen por mostrar · w: rueda [primer registro, hoy], 0 = sin calificar · bv: paso de la bienvenida, -1 = terminada */
 let s={p:'Negro',y:'Mostaza',m:4,a:4,q:0,wa:0,ph:{},done:A.map(Z),hab:H.map(()=>Z().slice(1)),foc:[[4,0],[0,0],[3,0]],w:[Z(),Z()],hist:[],wk:Z(),wh:[],td:0,pd:0,cm:[],sat:{},cl:[],cue:{},ini:dk(new Date()),bv:null,
 rw:[{t:'Un café en mi lugar favorito',n:5,k:'d'},{t:'Cena especial con mi gente',n:20,k:'d'},{t:'Fin de semana fuera de la ciudad',n:32,k:'a'}],ord:[4,0,1,2,3,5,6,7],...old,v:4};
-s.T={...T0(),...old.T};s.mp=s.mp||{};
+s.T={...T0(),...old.T};s.mp=s.mp||{};s.gr=s.gr||{};
 {const d=df(s.ini);d.setDate(d.getDate()-(d.getDay()+6)%7);s.sem=s.sem||dk(d)}
 /* las revisiones viejas se guardaban solo con el número del mes */
 for(const k in s.tx||{}){const m=k.match(/^rv(\d+)-(\d)$/);if(m){const n=+m[1];s.tx[`rv${n>10?'2026-12':'2027-'+String(n+1).padStart(2,0)}-${m[2]}`]=s.tx[k];delete s.tx[k]}}
@@ -368,15 +369,32 @@ dn=j=>s.hab.reduce((a,x)=>a+x[j],0),dok=j=>dn(j)>=3,de0=j=>{const d=wks(0);d.set
 /* volver después de un día perdido vale doble; el total nunca se reinicia */
 days=()=>s.td+D.reduce((a,_,j)=>a+(dok(j)?miss(j-1)?2:1:0),0),rv=w=>w.k=='d'?days():tot();
 let mini=false;
+/* diario de gratitud. s.gr: {'2027-01-05-0': texto}, hasta 3 por día. No cuenta para cumplir el día ni para el % */
+const GQ=['¿Qué salió bien hoy?','¿Quién te ayudó?','¿Qué te hizo sonreír?','¿Qué tienes hoy que antes soñabas?','¿Qué aprendiste de algo difícil?','¿A quién le debes un gracias?','¿Qué te gustó de tu trabajo?','¿Qué comida disfrutaste?','¿Qué hizo tu cuerpo por ti?','¿Qué lugar te hizo bien?','¿Con quién la pasaste bien?','¿Qué hiciste bien hoy?','¿Qué te dio tranquilidad?','¿Qué detalle no quieres olvidar?'],
+grN=()=>Object.values(s.gr).filter(x=>x.trim()).length,grD=()=>[...new Set(Object.keys(s.gr).filter(k=>s.gr[k].trim()).map(k=>k.slice(0,10)))].sort().reverse(),
+grF=(f,l)=>df(f).toLocaleDateString('es',l?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'}),
+grL=(f,i,l)=>`<label class="gl" ${l?'hidden':''}><b class="n">${i+1}</b><textarea data-gr="${f}-${i}" rows="1" maxlength="140" enterkeyhint="${i<2?'next':'done'}" aria-label="Agradezco, ${i+1}" placeholder="${i?'Algo más':'Agradezco'}">${esc(s.gr[f+'-'+i]||'')}</textarea></label>`;
+function grCard(){const f=dk(new Date()),q=GQ[Math.round(df(f)/864e5)%GQ.length],v=i=>!!(s.gr[f+'-'+i]||'').trim(),n=grN(),
+/* un recuerdo de hace una semana o más; cambia cada día */
+r=Object.keys(s.gr).filter(k=>s.gr[k].trim()&&k.slice(0,10)<=mas(f,-7)).sort(),m=r[Math.round(df(f)/864e5)*7%(r.length||1)];
+return `<div class="card" id="grc"><div class="hh"><div><h2>Diario de gratitud</h2><p class="mut">${q}</p></div></div><div class="gls">${[0,1,2].map(i=>grL(f,i,i&&!v(i)&&!v(i-1))).join('')}</div>${m?`<p class="grm"><span class="mut">El ${grF(m.slice(0,10))} agradeciste</span>${esc(s.gr[m])}</p>`:''}<button class="lnk" id="grv" ${n?'':'hidden'}>Ver mi diario</button></div>`}
+let grT=30;
+function grVe(){const l=grD();$('ed').innerHTML=`<form id="edf"><div class="hd"><h2 id="edt">Mi diario</h2><button type="button" class="lnk" id="edx">Cerrar</button></div><p class="mut">${grN()==1?'1 motivo':grN()+' motivos'} para agradecer.</p>${l.slice(0,grT).map(f=>`<div class="gdi"><p class="mut">${grF(f,1)}</p>${[0,1,2].filter(i=>(s.gr[f+'-'+i]||'').trim()).map(i=>grL(f,i)).join('')}</div>`).join('')}${l.length>grT?'<button type="button" class="go" id="grmas">Ver más</button>':''}</form>`;edG=()=>$('ed').close();if(!$('ed').open)$('ed').showModal();document.querySelectorAll('#ed [data-gr]').forEach(alto)}
+const alto=e=>{e.parentNode.classList.toggle('si',!!e.value.trim());if(!CSS.supports('field-sizing','content')){e.style.height='auto';if(e.scrollHeight)e.style.height=e.scrollHeight+2+'px'}};
+document.addEventListener('input',e=>{const k=e.target.dataset.gr;if(!k)return;const v=e.target.value.replace(/\n/g,' ');if(v!=e.target.value)e.target.value=v;if(v.trim())s.gr[k]=v;else delete s.gr[k];save();alto(e.target);
+if(e.target.closest('#grc')){const x=e.target.parentNode.nextElementSibling;if(x&&v.trim())x.hidden=false;$('grv').hidden=!grN()}});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'||!e.target.dataset.gr||e.isComposing)return;e.preventDefault();const x=e.target.parentNode.nextElementSibling;if(x&&!x.hidden&&x.matches('.gl'))x.firstElementChild.nextElementSibling.focus();else e.target.blur()});
+document.addEventListener('click',e=>{if(e.target.id=='grv'){grT=30;grVe()}else if(e.target.id=='grmas'){grT+=30;grVe()}});
+$('ed').addEventListener('close',()=>{if($('ed').querySelector('.gdi'))draw()});
 function hoy(){const j=s.dy,dt=wks(0);dt.setDate(dt.getDate()+j);const n=dn(j),ok=dok(j),used=s.cm.includes(j),left=2-s.cm.length,
 msg=ok?'':used?'Hoy va con comodín. Descansa.':miss(j-1)?'Vuelve hoy y vale doble.':`Te ${3-n==1?'falta 1':'faltan '+(3-n)}`;
-let o=`<div class="card" id="hdia"><div class="hh"><div><h2>Hoy</h2><p class="mut">${dt.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="n">${n}/5</span></div>
+let o=`<div id="hdia"><div class="card"><div class="hh"><div><h2>Hoy</h2><p class="mut">${dt.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="n">${n}/5</span></div>
 <div id="dst">${D.map((d,k)=>`<span class="${k==j?'now':''}"><i class="${dok(k)?'d':s.cm.includes(k)?'c':''}" title="${dok(k)?'Cumplido':s.cm.includes(k)?'Comodín':''}">${dok(k)?ck:s.cm.includes(k)?'C':''}</i>${d}</span>`).join('')}</div>${msg?`<p>${msg}</p>`:''}`
 +H.map((h,i)=>`<button class="row" data-h="${i},${j}" aria-pressed="${!!s.hab[i][j]}" style="${cv(h[1])}"><span class="bx">${ck}</span><span><span class="x">${mini?h[2]:h[0]}</span></span>${th(h[1])}</button>`).join('')
 +`<div class="two"><button class="go" id="mini" aria-pressed="${mini}">Plan B</button><button class="go" id="com" aria-pressed="${used}" ${!used&&(left<1||ok)?'disabled':''}>${used?'Quitar comodín':`Comodín (${left})`}</button></div>`
 +(ok?`<div class="win"><b>Día cumplido. ¿Qué te dejó?</b><div class="chips">${SAT.map(x=>`<button data-sat="${x}" aria-pressed="${s.sat[j]==x}">${x}</button>`).join('')}</div></div>`:'')
 +'<button class="lnk" data-ed="H">Cambiar mis hábitos</button></div>';
-const w=s.rw.findIndex((_,i)=>!s.cl.includes(i));o+='<div class="card">';
+o+=grCard()+'</div>';const w=s.rw.findIndex((_,i)=>!s.cl.includes(i));o+='<div class="card">';
 if(w<0)o+='<h2>Ganaste todas tus recompensas</h2>';
 else{const q=s.rw[w],v=Math.min(rv(q),q.n),lf=q.n-v;o+=`<div class="hh"><div><p class="mut">Tu próxima recompensa</p><h2>${esc(q.t)}</h2></div><span class="n">${v}/${q.n}</span></div>${q.n<=20?`<div class="stp" data-sg="d">${Array.from({length:q.n},(_,i)=>`<i class="${i<v?'d':''}"></i>`).join('')}</div>`:`<div class="meter"><b style="width:${v/q.n*100}%"></b></div>`}${lf?'':`<button class="pri" data-cl="${w}">Reclamar mi recompensa</button>`}`}
 o+=`<button class="lnk" id="rwe">Cambiar recompensas</button></div>`;
@@ -385,7 +403,7 @@ if(p){const [i,k]=p,c=s.cue[p];o+=`<div class="card"><h2>Tu paso grande</h2>${ro
 if(s.ult){const u=s.ult;
 o=`<div class="card"><div><p class="mut">${u.n>1?'Qué bueno que volviste':'Tu semana pasada'}</p><h2>${u.sem?`${u.n>1?'La última cerró':'Cerró'} en ${u.v}%`:'Hoy arrancas de nuevo'}</h2></div><p>${u.sem?`Más: <b>${A[u.hi][0]}</b>. Menos: <b>${A[u.lo][0]}</b>.<br>`:''}Llevas ${days()} días cumplidos.</p><button class="go" id="ulx">Entendido</button></div>`+o}
 if(s.bv!==-1)o=`<div class="card"><div><h2>${s.bv?'Sigue tu bienvenida':'Pon tu propia visión'}</h2><p class="mut">${s.bv?`Paso ${s.bv+1} de ${BV.length}`:'Una pregunta a la vez.'}</p></div><button class="pri" data-bv="1">${s.bv?'Continuar':'Empezar'}</button></div>`+o;
-$('hoy').innerHTML=o}
+$('hoy').innerHTML=o;document.querySelectorAll('#grc [data-gr]').forEach(alto)}
 function rwform(){$('rwf').innerHTML=s.rw.map((q,i)=>`<div><label for="rt${i}">${['Pequeña','Mediana','Grande'][i]}: al llegar a estos ${q.k=='d'?'días cumplidos':'pasos de tus 64 acciones'}</label><input id="rt${i}" data-rt="${i}" maxlength="60" value="${esc(q.t)}" autocomplete="off"><input id="rn${i}" data-rn="${i}" type="number" inputmode="numeric" min="1" max="${q.k=='d'?365:64}" value="${q.n}" aria-label="Cantidad"></div>`).join('')}
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.rt)s.rw[d.rt].t=e.target.value||'Mi recompensa';else if(d.rn){const v=parseInt(e.target.value);if(!(v>0))return;s.rw[d.rn].n=Math.min(v,+e.target.max)}else return;save();hoy()});
 /* textos que escribe la persona; se dibujan solo cuando cambian de área o de mes, para no perder el cursor */
@@ -603,7 +621,7 @@ const E=(v,a,b,d=0)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,X=(v,n,d='')=>typeof v=
 par=v=>L(v).filter(q=>Array.isArray(q)&&q.length==2&&E(q[0],0,7,-1)>=0&&E(q[1],0,7,-1)>=0).slice(0,3).map(q=>[q[0],q[1]]),D0=T0(),T=x.T,h0=dk(new Date()),
 hist=L(x.hist).filter(q=>Array.isArray(q)&&esD(q[0])).map(q=>[q[0],R(8,i=>E(L(q[1])[i],1,10,1))]).sort((a,b)=>a[0]<b[0]?-1:1),ini=esD(x.ini)&&x.ini<=h0?x.ini:h0,sem=esD(x.sem)?df(x.sem):df(ini);sem.setDate(sem.getDate()-(sem.getDay()+6)%7);
 const o={v:4,p:P[x.p]?x.p:'Negro',y:Y[x.y]?x.y:'Mostaza',m:E(x.m,0,4,4),a:E(x.a,0,7,4),q:0,wa:E(x.wa,0,7),rv:E(x.rv,0,1),ph:{},done:R(8,i=>R(8,k=>E(L(x.done[i])[k],0,1))),hab:R(5,i=>R(7,k=>E(L(x.hab[i])[k],0,1))),foc:par(x.foc),w:[0,1].map(z=>R(8,i=>E(L(L(x.w)[z])[i],0,10))),hist,
-wk:R(8,i=>E(L(x.wk)[i],0,1)),wh:L(x.wh).filter(q=>Array.isArray(q)&&esD(q[0])).map(q=>[q[0],E(q[1],0,100)]),td:E(x.td,0,9999),pd:E(x.pd,0,1),cm:[...new Set(L(x.cm).filter(v=>E(v,0,6,-1)>=0))].slice(0,2),sat:{},cl:[...new Set(L(x.cl).filter(v=>E(v,0,2,-1)>=0))],cue:{},ini,sem:dk(sem),bv:x.bv===-1?-1:E(x.bv,0,BV.length-1),mp:{},tx:{},ty:{},
+wk:R(8,i=>E(L(x.wk)[i],0,1)),wh:L(x.wh).filter(q=>Array.isArray(q)&&esD(q[0])).map(q=>[q[0],E(q[1],0,100)]),td:E(x.td,0,9999),pd:E(x.pd,0,1),cm:[...new Set(L(x.cm).filter(v=>E(v,0,6,-1)>=0))].slice(0,2),sat:{},gr:{},cl:[...new Set(L(x.cl).filter(v=>E(v,0,2,-1)>=0))],cue:{},ini,sem:dk(sem),bv:x.bv===-1?-1:E(x.bv,0,BV.length-1),mp:{},tx:{},ty:{},
 rw:R(3,i=>({t:X(ob(L(x.rw)[i]).t,60)||'Mi recompensa',n:E(ob(L(x.rw)[i]).n,1,i<2?365:64,[5,20,32][i]),k:i<2?'d':'a'})),ord:L(x.ord).length==8&&new Set(x.ord).size==8&&x.ord.every(v=>E(v,0,7,-1)>=0)?[...x.ord]:[4,0,1,2,3,5,6,7],
 T:{nom:X(T.nom,28),meta:X(T.meta,90)||D0.meta,A:R(8,i=>[X(L(L(T.A)[i])[0],14)||D0.A[i][0],R(8,k=>X(L(L(L(T.A)[i])[1])[k],50,D0.A[i][1][k]))]),W:R(8,i=>X(L(T.W)[i],120)),O:R(8,i=>[0,1].map(z=>X(L(L(T.O)[i])[z],120))),H:R(5,i=>{const h=L(L(T.H)[i]);return[X(h[0],40)||D0.H[i][0],E(h[1],0,7),X(h[2],40)||D0.H[i][2]]}),G:R(8,i=>X(L(T.G)[i],40)||D0.G[i])}};
 for(const [k,v] of Object.entries(ob(x.ph)))if(/^(r?[0-7]|m)$/.test(k)&&esF(v))o.ph[k]=v;
@@ -611,6 +629,7 @@ for(const [k,v] of Object.entries(ob(x.sat)))if(/^[0-6]$/.test(k)&&SAT.includes(
 for(const [k,v] of Object.entries(ob(x.cue)))if(/^[0-7],[0-7]$/.test(k)&&E(v,0,3,-1)>=0)o.cue[k]=v;
 for(const [k,v] of Object.entries(ob(x.mp)))if(esD(k)&&(v==='c'||E(v,1,5)))o.mp[k]=v;
 for(const [k,v] of Object.entries(ob(x.tx)))if(/^(ci\d|pl\d-\d|rv\d{4}-\d{2}-\d)$/.test(k)&&typeof v=='string')o.tx[k]=v.slice(0,400);
+for(const [k,v] of Object.entries(ob(x.gr)))if(esD(k.slice(0,10))&&/^-[0-2]$/.test(k.slice(10))&&typeof v=='string'&&v.trim())o.gr[k]=v.slice(0,140);
 for(const [k,v] of Object.entries(ob(x.ty)))if(/^[0-7]$/.test(k)&&E(v,0,4,-1)>=0)o.ty[k]=v;
 if(x.nx)o.nx=par(x.nx);return o}
 const copia=f=>JSON.stringify({app:'vision27',fecha:dk(new Date()),fotos:f,s:f?s:{...s,ph:{}}});
@@ -649,7 +668,7 @@ esK=k=>/^(r?[0-7]|m)$/.test(k),
 /* forma única de comparar: limpia() y sin lo de cada aparato */
 nub=(x,f)=>{const o=limpia({...x,ph:{}});if(!o)throw Error('datos');for(const k of SOLO)delete o[k];o.f={};for(const k in f)if(esK(k)&&/^[a-z0-9]{14}$/.test(f[k]))o.f[k]=f[k];return JSON.parse(JSON.stringify(o))},
 loc=()=>nub(s,Object.fromEntries(Object.keys(s.ph).map(k=>[k,hf(k)]))),
-conDatos=()=>s.bv===-1||s.bv>0||!!(tot()||s.td||s.hist.length||s.hab.flat().some(Boolean)||s.wk.some(Boolean)||Object.keys(s.ph).length)||canon(s.T)!=canon(T0());
+conDatos=()=>s.bv===-1||s.bv>0||!!(tot()||s.td||s.hist.length||s.hab.flat().some(Boolean)||s.wk.some(Boolean)||grN()||Object.keys(s.ph).length)||canon(s.T)!=canon(T0());
 /* lleva una versión a la semana de hoy, para comparar semanas iguales */
 function alHoy(x){const g=s,q=x.f;s={...x,ph:{},dy:0};try{sync();roll();return nub(s,q)}finally{s=g;sync()}}
 /* junta lo de aquí (l) con lo de la nube (r) sabiendo cómo estaban antes (b). Si ambos tocaron lo mismo, gana lo de aquí */
@@ -678,7 +697,7 @@ const {f,...m}=M;s={...s,...m,ph};if(!m.nx)delete s.nx;built='';fa=fm='';$('cif'
 /* devuelve true si todo quedó igual aquí y en la nube */
 async function pasada(login){for(let n=0;n<5;n++){
 for(const k in s.ph)if(s.ph[k].length>9e5){const d=s.ph[k],c=await achica(d);if(s.ph[k]===d){s.ph[k]=c;await ftx('readwrite',t=>{t.put(c,k)})}}
-const doc=await fs('GET','app/estado');let R0=null,R=null;if(doc){const x=JSON.parse(doc.fields.datos.stringValue);R0=nub(x,x.f);R=alHoy(R0)}
+const doc=await fs('GET','app/estado');let R0=null,R=null,sinGr=0;if(doc){const x=JSON.parse(doc.fields.datos.stringValue);if(!x.gr){sinGr=1;x.gr=base?JSON.parse(base).gr:{}}R0=nub(x,x.f);R=alHoy(R0)}
 alDia();const L=loc(),Ls=canon(L);let M=L;
 if(R){if(!base){if(conDatos()&&canon(R)!==Ls){if(!login){cu.fuera=1;cuG();return false}throw{elige:R0}}M=R}else{const m=junta(alHoy(JSON.parse(base)),L,R);M=nub(m,m.f)}}
 else if(!conDatos())return true;
@@ -686,7 +705,7 @@ const Ms=canon(M);
 if(Ms!==Ls){if(!login&&ocupado())return false;const fo={};for(const k in M.f)if(M.f[k]!==L.f[k]){const d=await fs('GET',`fotos/${k}-${M.f[k]}`),v=d&&d.fields.d.stringValue;if(!v||!esF(v))break;fo[k]=v}
 if(Object.keys(M.f).some(k=>M.f[k]!==L.f[k]&&!fo[k])){if(n>2)throw Error('foto');continue}
 if(canon(loc())!==Ls||!login&&ocupado())continue;await aplica(M,fo)}
-if(!R0||Ms!==canon(R0)){const va=R0?R0.f:{};for(const k in M.f)if(va[k]!==M.f[k]){if(!s.ph[k]||hf(k)!==M.f[k])break;await fs('PATCH',`fotos/${k}-${M.f[k]}`,{d:s.ph[k]})}
+if(!R0||sinGr||Ms!==canon(R0)){const va=R0?R0.f:{};for(const k in M.f)if(va[k]!==M.f[k]){if(!s.ph[k]||hf(k)!==M.f[k])break;await fs('PATCH',`fotos/${k}-${M.f[k]}`,{d:s.ph[k]})}
 if(Object.keys(M.f).some(k=>s.ph[k]?hf(k)!==M.f[k]:true)){save();continue}
 try{await fs('PATCH','app/estado',{datos:Ms},doc?`?currentDocument.updateTime=${encodeURIComponent(doc.updateTime)}`:'?currentDocument.exists=false')}catch(e){if([400,409,412].includes(e.cod)){save();continue}throw e}
 for(const k in va)if(M.f[k]!==va[k])fs('DELETE',`fotos/${k}-${va[k]}`).catch(()=>{})}
