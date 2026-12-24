@@ -1,5 +1,5 @@
 // Sube el número cuando cambies archivos, para que el celular tome la versión nueva.
-const V = 'vision-10';
+const V = 'vision-11';
 const F = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   ...['salud','mente','relaciones','dinero','negocio','aprender','habitos','disfrutar'].map(n => `./img/${n}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F)).then(() => self.skipWaiting())));

@@ -379,7 +379,7 @@ const TB=['hoy','semana','vision','avance'];let tab='hoy';
 function go2(x,top=1){tab=TB.includes(x)?x:'hoy';TB.forEach(k=>$('t-'+k).hidden=k!=tab);$('hero').hidden=tab!='hoy';if(tab!='vision')$('eh').hidden=true;dib();document.querySelectorAll('#nav button').forEach(b=>b.dataset.t==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(tab=='hoy')hs.scrollTo({left:hi8*hs.clientWidth,behavior:'instant'});if(tab=='vision')$('modes').scrollLeft=s.m*70;if(top)scrollTo(0,0);anima(1)}
 const goT=x=>{if(location.hash!='#'+x)location.hash=x;go2(x)};
 /* la primera vez del día se llega al vision board; las demás, a Hoy */
-function llega(){const una=s.vs!=dk(new Date());if(una)s.m=4;const ir=()=>{const x=una?'vision':'hoy';if(location.hash.slice(1)!=x)history.replaceState(null,'','#'+x);go2(x);$('eh').hidden=!una||s.bv==null};ir();entrada(()=>{ir();if(s.bv==null)bvAbre(0)})}
+function llega(){const una=s.vs!=dk(new Date());if(una)s.m=4;const ir=()=>{const x=una?'vision':'hoy';if(location.hash.slice(1)!=x)history.replaceState(null,'','#'+x);go2(x);$('eh').hidden=!una};ir();entrada(()=>{ir();if(s.bv==null)bvAbre(0)})}
 $('eh').addEventListener('click',e=>{if(e.target.closest('button')){goT('hoy')}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((TB.includes(h)?h:'hoy')!=tab)go2(h)});
 /* 3 acciones pendientes: primero el área indicada y luego las más atrasadas */
