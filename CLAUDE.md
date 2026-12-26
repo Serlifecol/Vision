@@ -11,9 +11,9 @@ Probar: `python3 -m http.server 8000` y abrir http://localhost:8000
 1. **Visión**: 5 vistas del avance, acciones por área, plan de la meta, foto "en mi visión" y "en la vida real", cierre del 2026.
 2. **Hoy**: banner deslizable (meta y 8 áreas), 5 hábitos, diario de gratitud, recompensa, paso grande con momento elegido.
 3. **Semana**: diagnóstico (%, área más y menos trabajada), un gesto por área, 3 pasos grandes, tabla de hábitos.
-4. **Avance**: revisión del mes, rueda de la vida con historial, trimestres, comparación de áreas.
+4. **Avance**: mi número (montaña), revisión del mes, rueda de la vida con historial, trimestres, comparación de áreas.
 
-La primera vez del día abre en el vision board con el botón "Empezar mi día"; las demás, en Hoy.
+La primera vez del día abre en el vision board con los 5 hábitos de hoy abajo (`ehD()`), para marcarlos sin cambiar de pantalla; las demás, en Hoy, directo en los hábitos.
 
 Áreas, rueda y trimestres se pasan deslizando a los lados (`desliza()`); la tira de 8 fotos (`#tira`) queda fija arriba en Visión. Nada debe obligar a subir para seguir.
 
@@ -25,13 +25,24 @@ Ajustes: orden de banner, recompensas y colores.
 - 2 comodines por semana. Volver después de un día perdido vale doble.
 - El total de días nunca vuelve a cero. No usar rachas que se rompan.
 - Diagnóstico semanal = promedio de gestos por área, hábitos diarios y pasos grandes.
-- Diario de gratitud: hasta 3 renglones por día, con una pregunta que cambia y un recuerdo de hace una semana o más. No cuenta para cumplir el día ni para el avance, y no marca los días vacíos. Se guarda en `s.gr` (`{'2027-01-05-0': texto}`).
+- Diario de gratitud: hasta 3 renglones por día. Con el día vacío sale una sola frase para agradecer (o un recuerdo, cada tercer día); al escribir, desaparece. No cuenta para cumplir el día ni para el avance, y no marca los días vacíos. Se guarda en `s.gr` (`{'2027-01-05-0': texto}`). Al cerrar la semana sale "la semana en gratitud" (`gzAbre()`): máximo 7 frases sobre las fotos de la visión; también el domingo, el lunes y desde el diario.
+- Mi número: una sola meta que se mide, repartida a partes iguales por mes. La montaña solo avanza con resultados anotados (`s.nr`), nunca con hábitos ni acciones. Puede bajar (deuda, peso). Antes del 1 de enero de 2027 muestra la cuenta atrás.
 - Recompensas: pequeña y mediana por días cumplidos; grande por acciones de las 64.
 
 ## Diseño
 Negro, grafito o blanco de fondo. El color de acento (mostaza por defecto) se reserva para lo cumplido. Sobrio y masculino: sin estrellas ni emojis. Títulos en Barlow Condensed, texto en Barlow. Primero celular: botones de 44 px o más y nada se sale a 360 px de ancho.
 
 En PC (desde 1000 px) hay una disposición propia, en el último bloque de estilos: menú a la izquierda y contenido en columnas. Los cambios de PC van ahí para no tocar el celular.
+
+La bienvenida pide la meta, su número (se puede saltar) y los 5 hábitos que acercan a ella. Hoy resume el número (`nuHoy()`). Los hábitos se marcan solo en la app: nada de registros aparte que no sumen.
+
+La cumbre del mes (`cmM()`): 20 días cumplidos en el mes, o menos si se empezó tarde, con campamentos a 5, 10 y 15. Sube con cada hábito de hoy y se ve en la entrada, en la barra de Visión, en Hoy y al cumplir el día. Es la constancia; la montaña de Avance es el resultado. Cada mes arranca una nueva y el total de días nunca se borra.
+
+Cambiar de rumbo: si cambia una acción ya cumplida, `otra()` pregunta si es otra; si lo es, arranca sin marcar y la anterior pasa a `s.lg` ("Lo que ya logré", en Avance). Si cambia la meta, `rumbo()` ofrece revisar número y hábitos. Si cambia lo que se mide, los registros viejos no se mezclan con los nuevos. Nada logrado se pierde.
+
+Bienvenida en pausa: al entrar, `invita()` dice cuántos pasos faltan y deja seguir; "Hoy no" la calla hasta mañana en ese aparato.
+
+Al escribir en el celular, el botón de seguir o guardar va arriba: abajo lo tapa el teclado.
 
 Poco texto: primero foto, número o figura; lo largo va plegado. Los números corren y las figuras se llenan una a una (`anima()`), y se respeta *reducir movimiento*.
 
