@@ -40,6 +40,8 @@ La cumbre del mes (`cmM()`): 20 días cumplidos en el mes, o menos si se empezó
 
 Cambiar de rumbo: si cambia una acción ya cumplida, `otra()` pregunta si es otra; si lo es, arranca sin marcar y la anterior pasa a `s.lg` ("Lo que ya logré", en Avance). Si cambia la meta, `rumbo()` ofrece revisar número y hábitos. Si cambia lo que se mide, los registros viejos no se mezclan con los nuevos. Nada logrado se pierde.
 
+En celular la página no se desplaza: se mueve `#rollo` por dentro y el menú va debajo, sin `position:fixed`, porque en iPhone lo fijo queda corrido al cerrar el teclado. Para subir o bajar, usar `pgS()`, no `window`. Las fotos se cambian solo en Ajustes, Mis fotos (`fts()`): sin botones encima de las imágenes.
+
 Bienvenida en pausa: al entrar, `invita()` dice cuántos pasos faltan y deja seguir; "Hoy no" la calla hasta mañana en ese aparato.
 
 Al escribir en el celular, el botón de seguir o guardar va arriba: abajo lo tapa el teclado.
